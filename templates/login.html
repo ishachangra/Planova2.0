@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login - Planova{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            <span class="auth-logo">PLANOVA<span>.</span></span>
+            <p class="tagline">STUDENT ACADEMIC PORTAL</p>
+        </div>
+
+        <div class="auth-heading">
+            <h1>Welcome Back</h1>
+            <p>Sign in to continue managing your academic journey.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn full-btn">
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="auth-divider"></div>
+
+        <p class="auth-link">
+            New to Planova?
+            <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+
+        <p class="auth-footer">
+            Your academic workspace, organised in one place.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

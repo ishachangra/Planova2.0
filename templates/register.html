@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account - Planova{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            <span class="auth-logo">PLANOVA<span>.</span></span>
+            <p class="tagline">JOIN THE STUDENT COMMUNITY</p>
+        </div>
+
+        <div class="auth-heading">
+            <h1>Create Account</h1>
+            <p>Set up your student account and bring your academic work together.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="6"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                >
+                <small>Password must contain at least 6 characters.</small>
+            </div>
+
+            <button type="submit" class="btn full-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="auth-divider"></div>
+
+        <p class="auth-link">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign in here</a>
+        </p>
+
+        <p class="auth-footer">
+            PLANOVA | Student Academic Management System
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
