@@ -1,0 +1,228 @@
+
+{% extends "base.html" %}
+
+{% block title %}Academic Calendar - Planova{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+
+<div class="page-heading">
+    <div>
+        <p class="tagline">SCHEDULE MANAGEMENT</p>
+        <h1>Academic Calendar</h1>
+        <p>View assignment deadlines and organise your important events.</p>
+    </div>
+</div>
+
+
+<!-- Calendar -->
+
+<section class="content-section">
+
+    <div class="calendar-container">
+
+        <div class="calendar-header">
+
+            <div>
+                <p class="tagline">MONTHLY OVERVIEW</p>
+                <h2>{{ month_name }} {{ year }}</h2>
+            </div>
+
+            <div class="calendar-navigation">
+
+                <a href="{{ url_for('calendar_page', month=previous_month, year=previous_year) }}">
+                    Previous
+                </a>
+
+                <a href="{{ url_for('calendar_page') }}">
+                    Today
+                </a>
+
+                <a href="{{ url_for('calendar_page', month=next_month, year=next_year) }}">
+                    Next
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Event Legend -->
+
+        <div class="calendar-legend">
+            <span>
+                <span class="legend-dot assignment-dot"></span>
+                Assignment Deadline
+            </span>
+
+            <span>
+                <span class="legend-dot personal-dot"></span>
+                Personal Event
+            </span>
+        </div>
+
+
+        <!-- Calendar Grid -->
+
+        <div class="calendar-grid">
+
+            {% for day_name in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+
+                <div class="calendar-weekday">
+                    {{ day_name }}
+                </div>
+
+            {% endfor %}
+
+
+            {% for week in month_calendar %}
+
+                {% for day in week %}
+
+                    {% if day == 0 %}
+
+                        <div class="calendar-day"></div>
+
+                    {% else %}
+
+                        <div class="calendar-day {% if today.day == day and today.month == month and today.year == year %}today{% endif %}">
+
+                            <div class="calendar-day-number">
+                                {{ day }}
+                            </div>
+
+
+                            {% for event in monthly_events.get(day, []) %}
+
+                                {% if event.type == 'Assignment' %}
+
+                                    <div class="calendar-event assignment-event {% if event.done %}completed-event{% endif %}">
+
+                                        <strong>{{ event.title }}</strong>
+
+                                        <small>
+                                            Assignment
+                                            {% if event.subject %}
+                                                - {{ event.subject }}
+                                            {% endif %}
+                                        </small>
+
+                                        <small>
+                                            {{ 'Completed' if event.done else 'Deadline' }}
+                                        </small>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="calendar-event">
+
+                                        <strong>{{ event.title }}</strong>
+
+                                        <small>Personal Event</small>
+
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for('delete_calendar_event', event_id=event.id) }}"
+                                        >
+
+                                            <button type="submit">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Add Personal Event -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">EVENT MANAGEMENT</p>
+            <h2>Add Personal Event</h2>
+        </div>
+    </div>
+
+
+    <div class="form-card">
+
+        <p class="form-description">
+            Schedule examinations, study sessions, reminders and other
+            important academic or personal activities.
+        </p>
+
+
+        <form method="POST" action="{{ url_for('add_calendar_event') }}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="title">Event Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="e.g. Mathematics Examination"
+                        required
+                    >
+                </div>
+
+
+                <div>
+                    <label for="event_date">Event Date</label>
+
+                    <input
+                        type="date"
+                        id="event_date"
+                        name="event_date"
+                        required
+                    >
+                </div>
+
+            </div>
+
+
+            <label for="description">Description (Optional)</label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Enter additional event details..."
+                rows="4"
+            ></textarea>
+
+
+            <button type="submit" class="btn">
+                Add Event
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Planova{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+{% if session.get('user') %}
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <a href="{{ url_for('dashboard') }}" class="logo">
+            PLANOVA<span>.</span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-item">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('tasks') }}" class="nav-item">
+                My Tasks
+            </a>
+
+            <a href="{{ url_for('assignments') }}" class="nav-item">
+                Assignments
+            </a>
+
+            <a href="{{ url_for('calendar_page') }}" class="nav-item">
+                Calendar
+            </a>
+
+            <a href="{{ url_for('notes') }}" class="nav-item">
+                My Notes
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label account-label">ACCOUNT</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('profile') }}" class="nav-item">
+                My Profile
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="nav-item logout">
+                Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>STUDENT WORKSPACE</p>
+            <span>Academic Management System</span>
+        </div>
+
+    </aside>
+
+    <div class="main-area">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">STUDENT PORTAL</p>
+                <span class="topbar-title">Academic Workspace</span>
+            </div>
+        </header>
+
+{% endif %}
+
+        <main class="main-container">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </main>
+
+{% if session.get('user') %}
+
+        <footer>
+            <p>© 2026 PLANOVA | Student Academic Management System</p>
+        </footer>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<footer>
+    <p>© 2026 PLANOVA | Student Academic Management System</p>
+</footer>
+
+{% endif %}
+
+</body>
+</html>

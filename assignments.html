@@ -1,0 +1,204 @@
+
+{% extends "base.html" %}
+
+{% block title %}Assignment Management - Planova{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+
+<div class="page-heading">
+    <div>
+        <p class="tagline">ACADEMIC MANAGEMENT</p>
+        <h1>My Assignments</h1>
+        <p>Manage your coursework, submission details and academic deadlines.</p>
+    </div>
+
+    <a href="{{ url_for('calendar_page') }}" class="btn">
+        View Calendar
+    </a>
+</div>
+
+
+<!-- Assignment Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Assignments</p>
+        <h2>{{ assignments|length }}</h2>
+        <span>All recorded submissions</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Completed</p>
+        <h2>{{ assignments|selectattr('done')|list|length }}</h2>
+        <span>Successfully submitted</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Pending</p>
+        <h2>{{ assignments|rejectattr('done')|list|length }}</h2>
+        <span>Submissions remaining</span>
+    </div>
+
+</div>
+
+
+<!-- Add Assignment -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">NEW SUBMISSION</p>
+            <h2>Add New Assignment</h2>
+        </div>
+    </div>
+
+    <div class="form-card">
+
+        <p class="form-description">
+            Enter the assignment information below. The submission deadline
+            will also appear in your academic calendar.
+        </p>
+
+        <form method="POST" action="{{ url_for('assignments') }}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="title">Assignment Title</label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="e.g. DBMS Project Report"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="subject">Subject</label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="e.g. Database Management System"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="deadline">Submission Deadline</label>
+
+                    <input
+                        type="date"
+                        id="deadline"
+                        name="deadline"
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">
+                Add Assignment
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- Assignment List -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">SUBMISSION OVERVIEW</p>
+            <h2>Assignment List</h2>
+        </div>
+
+        <span class="text-link">
+            {{ assignments|length }} Records
+        </span>
+    </div>
+
+
+    {% if assignments %}
+
+        {% for item in assignments %}
+
+            <div class="item-card">
+
+                <div class="item-info">
+
+                    <h3 class="{{ 'task-done' if item.done else '' }}">
+                        {{ item.title }}
+                    </h3>
+
+                    <p>
+                        Subject: {{ item.subject }}
+                    </p>
+
+                    <p>
+                        Submission Deadline:
+                        {{ item.deadline if item.deadline else 'Not specified' }}
+                    </p>
+
+                    <span class="status {{ 'completed' if item.done else 'pending' }}">
+                        {{ 'Completed' if item.done else 'Pending' }}
+                    </span>
+
+                </div>
+
+
+                <div class="item-actions">
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('toggle_assignment', assignment_id=item.id) }}"
+                    >
+
+                        <button type="submit" class="small-btn">
+                            {{ 'Undo' if item.done else 'Mark Complete' }}
+                        </button>
+
+                    </form>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('delete_assignment', assignment_id=item.id) }}"
+                        onsubmit="return confirm('Are you sure you want to delete this assignment?');"
+                    >
+
+                        <button type="submit" class="small-btn delete-btn">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No Assignments Available</h3>
+            <p>Add your first academic assignment using the form above.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

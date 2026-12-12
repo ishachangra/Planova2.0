@@ -1,0 +1,193 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Planova{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+
+<div class="page-heading">
+    <div>
+        <p class="tagline">STUDENT DASHBOARD</p>
+        <h1>Welcome back, {{ name }}</h1>
+        <p>Manage your academic activities from one place.</p>
+    </div>
+
+    <div class="date-box">
+        {{ today }}
+    </div>
+</div>
+
+
+<!-- Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Tasks</p>
+        <h2>{{ tasks|length }}</h2>
+        <span>Tasks in your workspace</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Saved Notes</p>
+        <h2>{{ notes|length }}</h2>
+        <span>Personal study materials</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Assignments</p>
+        <h2>{{ assignments|length }}</h2>
+        <span>Academic submissions</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Completed Tasks</p>
+        <h2>{{ tasks|selectattr('done')|list|length }}</h2>
+        <span>Successfully completed</span>
+    </div>
+
+</div>
+
+
+<!-- Quick Access -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">NAVIGATION</p>
+            <h2>Quick Access</h2>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+
+        <a href="{{ url_for('tasks') }}" class="feature-card">
+            <h3>Task Management</h3>
+            <p>Create tasks, update their status and manage your daily activities.</p>
+            <span class="card-link">Manage Tasks →</span>
+        </a>
+
+        <a href="{{ url_for('assignments') }}" class="feature-card">
+            <h3>Assignments</h3>
+            <p>Maintain your academic submissions and track deadlines.</p>
+            <span class="card-link">View Assignments →</span>
+        </a>
+
+        <a href="{{ url_for('calendar_page') }}" class="feature-card">
+            <h3>Academic Calendar</h3>
+            <p>Keep track of important dates and upcoming academic events.</p>
+            <span class="card-link">Open Calendar →</span>
+        </a>
+
+        <a href="{{ url_for('notes') }}" class="feature-card">
+            <h3>Study Notes</h3>
+            <p>Store and organise notes for your subjects and study sessions.</p>
+            <span class="card-link">View Notes →</span>
+        </a>
+
+        <a href="{{ url_for('profile') }}" class="feature-card">
+            <h3>Student Profile</h3>
+            <p>Manage your account information and personal details.</p>
+            <span class="card-link">View Profile →</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Recent Tasks -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">TASK OVERVIEW</p>
+            <h2>Recent Tasks</h2>
+        </div>
+
+        <a href="{{ url_for('tasks') }}" class="text-link">
+            View All
+        </a>
+    </div>
+
+    {% if tasks %}
+
+        {% for task in tasks[-5:]|reverse %}
+
+            <div class="simple-list">
+
+                <span>{{ task.title }}</span>
+
+                <span class="status {{ 'completed' if task.done else 'pending' }}">
+                    {{ 'Completed' if task.done else 'Pending' }}
+                </span>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-message">
+            No tasks available. Add a task to get started.
+        </p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- Upcoming Assignments -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">DEADLINE TRACKER</p>
+            <h2>Upcoming Assignments</h2>
+        </div>
+
+        <a href="{{ url_for('assignments') }}" class="text-link">
+            View All
+        </a>
+    </div>
+
+    {% set upcoming = assignments
+        |selectattr('deadline')
+        |rejectattr('done')
+        |sort(attribute='deadline') %}
+
+    {% if upcoming %}
+
+        {% for assignment in upcoming[:5] %}
+
+            <div class="simple-list">
+
+                <div>
+                    <strong>{{ assignment.title }}</strong>
+                    <p>{{ assignment.subject }}</p>
+                </div>
+
+                <span class="status pending">
+                    {{ assignment.deadline }}
+                </span>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-message">
+            No pending assignments with deadlines.
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

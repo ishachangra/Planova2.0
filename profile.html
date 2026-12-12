@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Profile - Planova{% endblock %}
+
+{% block content %}
+
+<!-- Page Heading -->
+
+<div class="page-heading">
+    <div>
+        <p class="tagline">ACCOUNT MANAGEMENT</p>
+        <h1>My Profile</h1>
+        <p>View and manage your personal information and account security.</p>
+    </div>
+</div>
+
+
+<!-- Profile Information -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">PERSONAL DETAILS</p>
+            <h2>Profile Information</h2>
+        </div>
+    </div>
+
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ user.name[0]|upper }}
+            </div>
+
+            <div>
+                <h2>{{ user.name }}</h2>
+                <p>Planova Student Account</p>
+            </div>
+        </div>
+
+
+        <form method="POST" action="{{ url_for('profile') }}">
+
+            <label for="name">Full Name</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ user.name }}"
+                placeholder="Enter your full name"
+                required
+            >
+
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ email }}"
+                placeholder="Enter your email address"
+                required
+            >
+
+
+            <div class="profile-actions">
+
+                <button type="submit" class="btn">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('dashboard') }}" class="btn btn-light">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- Account Security -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="tagline">ACCOUNT SECURITY</p>
+            <h2>Security Settings</h2>
+        </div>
+    </div>
+
+
+    <div class="profile-card">
+
+        <div class="security-section">
+
+            <div>
+                <h3>Password Management</h3>
+
+                <p>
+                    Update your account password to maintain the security
+                    of your student workspace.
+                </p>
+            </div>
+
+            <a href="{{ url_for('change_password') }}" class="btn">
+                Change Password
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
